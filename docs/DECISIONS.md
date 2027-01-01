@@ -2532,3 +2532,20 @@ in logcat.
 - `pubspec.lock` is resolved with the Flutter version CI uses
   (`FLUTTER_VERSION`); the path_provider bump had been resolved with a newer
   SDK, which every `pub get` here and in CI silently undid.
+
+## F-Droid merge request (#188, 2026-12-28)
+fdroiddata MR 56702, reworked on the reviewer's request to follow
+`templates/build-flutter.yml`. Replaces the versionCode, auto update, Flutter
+srclib and NDK points of "F-Droid distribution" above.
+- **versionCode on F-Droid:** `pubspec` build number `N*10+2` (arm64-v8a) and
+  `N*10+3` (x86_64); `prebuild` rewrites the line in `build.gradle.kts`. Google
+  Play keeps the git commit count.
+- **Auto update from tags** `vX.Y.Z` (betas ignored), so a release needs no
+  further submission.
+- **One APK per ABI**; `flutter@stable`, checked out to `FLUTTER_VERSION` from
+  the CI workflow; NDK r28c.
+- The reviewer proposed a version code block in our Gradle file. We did it in
+  `prebuild` instead and offered to add the block with the next release if
+  preferred. As proposed it uses `android.applicationVariants`, an old AGP API:
+  do not copy it unchanged (CLAUDE.md rule 14).
+

@@ -9,10 +9,10 @@ only the current state, organisational steps and hints for the next session.
 
 ## Google Play
 Production: release of 2026-11-10 (seen in the Play Console 2027-01-01), https://play.google.com/store/apps/details?id=at.oe1cko.nextcwtrainer. Content-rating (IARC) answers must stay accurate when features change.
-Open in the Play Console: upload `releases/apex-cw-v1.11.3.aab` (notes `releases/play-notes-v1.11.3.txt`, local); graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01) if not done yet.
+v1.11.3 (versionCode 585) uploaded to the Play Console 2027-01-01, not yet public. Open there: graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01) if not done yet.
 
 ## F-Droid (issue #188)
-Entry `fdroid/at.oe1cko.apexcw.yml` is set to v1.11.3 (versionCode 585), changelogs in `fastlane/`. Open: local `fdroid build` + `fdroid scanner` (Gradle/AGP changed since the last run), MR to fdroiddata; then README, landing page, manual Info (DE+EN). Decisions in `docs/DECISIONS.md`.
+Merge request open since 2026-11-10: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56702 (v1.11.2, versionCode 162/163). Reviewer requests answered 2026-12-28/29, pipeline green, waiting for the reviewer. Auto update from tags is set up, so v1.11.3 (172/173) should follow by itself after the merge; its build with the newer AGP/Gradle has not been tried with fdroidserver (optional). After listing: README, landing page, manual Info (DE+EN). Decisions in `docs/DECISIONS.md`.
 
 ## Manual: pending for next release
 - Keyer screen (Straight key + adapter): "Rhythm" panel and the settings row "Timing analysis in the CW Keyer" (#164; needs keying by hand on the adapter).

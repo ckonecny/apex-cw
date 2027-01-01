@@ -1,13 +1,12 @@
-# DRAFT for the F-Droid data repo (https://gitlab.com/fdroid/fdroiddata,
-# metadata/at.oe1cko.apexcw.yml). Not used by this repo's build.
-# F-Droid app id at.oe1cko.apexcw (own app, own signature, installs next to the
-# Play app at.oe1cko.nextcwtrainer); set at build time via the gradle property appId (prebuild), see
-# docs/DECISIONS.md. Each release adds its entry by hand (docs/PROJECT.md "F-Droid goes with
-# every release"): the versionCode is the git commit count, which F-Droid cannot read from the
-# source, so there is no automatic update. Run `fdroid build -v -l at.oe1cko.apexcw` before the MR.
+# Copy of our entry in the fdroiddata merge request (2026-12-28 state):
+# https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56702
+# Not used by this repo's build. The merge request is what counts; after the
+# merge fdroiddata is the source (F-Droid's auto update edits it there).
+# See docs/DECISIONS.md, "F-Droid merge request".
 Categories:
   - Science & Education
 License: GPL-3.0-or-later
+AuthorName: Christian Konecny
 WebSite: https://ckonecny.github.io/apex-cw/
 SourceCode: https://github.com/ckonecny/apex-cw
 IssueTracker: https://github.com/ckonecny/apex-cw/issues
@@ -19,26 +18,75 @@ RepoType: git
 Repo: https://github.com/ckonecny/apex-cw.git
 
 Builds:
-  - versionName: 1.11.3
-    versionCode: 585
-    commit: v1.11.3
+  - versionName: 1.11.2
+    versionCode: 162
+    commit: 0b93cf35c65479742eb7c86c5c18822caf3bea23
     subdir: android
     sudo:
       - apt-get update
       - apt-get install -y cmake
-    output: build/app/outputs/flutter-apk/app-release.apk
+    output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+    srclibs:
+      - flutter@stable
     rm:
       - reference
     prebuild:
+      - flutterVersion=$(sed -n -E "s/.*FLUTTER_VERSION:\ '(.*)'/\1/p" ../.github/workflows/ci.yml)
+      - '[[ $flutterVersion ]]'
+      - git -C $$flutter$$ checkout -f $flutterVersion
       - echo 'appId=at.oe1cko.apexcw' >> android/gradle.properties
-    srclibs:
-      - flutter@3.47.3
-    build:
+      - sed -i 's/versionCode = gitCommitCount ?. flutter.versionCode/versionCode
+        = flutter.versionCode * 10 + 2/' android/app/build.gradle.kts
+      - grep -q 'versionCode = flutter.versionCode \* 10 + 2$' android/app/build.gradle.kts
+      - echo 'force-version-code-ignoring-abi=true' >> android/gradle.properties
+      - sed -i '/^ *ndk {$/,/^ *}$/d' android/app/build.gradle.kts
+      - export PUB_CACHE=$(pwd)/.pub-cache
       - $$flutter$$/bin/flutter config --no-analytics
-      - $$flutter$$/bin/flutter build apk --release
-    ndk: r28c   # = flutter.ndkVersion 28.2.13676358 of Flutter 3.47.3
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - android/.pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform="android-arm64"
+    ndk: r28c
 
-AutoUpdateMode: None
-UpdateCheckMode: None
-CurrentVersion: 1.11.3
-CurrentVersionCode: 585
+  - versionName: 1.11.2
+    versionCode: 163
+    commit: 0b93cf35c65479742eb7c86c5c18822caf3bea23
+    subdir: android
+    sudo:
+      - apt-get update
+      - apt-get install -y cmake
+    output: build/app/outputs/flutter-apk/app-x86_64-release.apk
+    srclibs:
+      - flutter@stable
+    rm:
+      - reference
+    prebuild:
+      - flutterVersion=$(sed -n -E "s/.*FLUTTER_VERSION:\ '(.*)'/\1/p" ../.github/workflows/ci.yml)
+      - '[[ $flutterVersion ]]'
+      - git -C $$flutter$$ checkout -f $flutterVersion
+      - echo 'appId=at.oe1cko.apexcw' >> android/gradle.properties
+      - sed -i 's/versionCode = gitCommitCount ?. flutter.versionCode/versionCode
+        = flutter.versionCode * 10 + 3/' android/app/build.gradle.kts
+      - grep -q 'versionCode = flutter.versionCode \* 10 + 3$' android/app/build.gradle.kts
+      - echo 'force-version-code-ignoring-abi=true' >> android/gradle.properties
+      - sed -i '/^ *ndk {$/,/^ *}$/d' android/app/build.gradle.kts
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - android/.pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform="android-x64"
+    ndk: r28c
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v\d+\.\d+\.\d+$
+VercodeOperation:
+  - '%c * 10 + 2'
+  - '%c * 10 + 3'
+UpdateCheckData: android/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 1.11.2
+CurrentVersionCode: 163

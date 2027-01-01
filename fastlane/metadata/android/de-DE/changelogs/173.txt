@@ -1,0 +1,4 @@
+- Geben: Block-Prozent zählt Zeichen, wie beim Hören
+- Über das Tastensymbol geänderter Keyer-Modus gilt jetzt überall
+- Seite Audioausgabe zeigt die genutzte Ausgabe
+- Korrekturen bei Timing-Analyse und Morse-Erzeugung

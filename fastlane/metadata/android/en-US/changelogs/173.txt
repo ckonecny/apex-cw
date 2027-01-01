@@ -1,0 +1,4 @@
+- Send: block percentage counts characters, like Listen
+- A keyer mode changed via the key icon now applies on all screens
+- Audio output page shows the output in use
+- Fixes in timing analysis and Morse generation

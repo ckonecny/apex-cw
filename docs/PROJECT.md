@@ -66,14 +66,16 @@ Once the app is in F-Droid (#188), every release `vX.Y.Z` is handled for both
 stores in the same step, to keep the overhead low. Signatures stay completely
 separate (`docs/DECISIONS.md`, "F-Droid distribution"). Betas
 (`vX.Y.Z-betaN`) are not offered on F-Droid.
-- After tagging: versionCode of the tag = `git rev-list --count vX.Y.Z`
-  (it is the commit count, F-Droid cannot read it); add the build entry
-  (`versionName`, `commit`, `versionCode`) to our fdroiddata metadata
-  (`fdroid/at.oe1cko.apexcw.yml` is the template) and open the MR.
+- F-Droid picks up a new tag itself (auto update in our fdroiddata entry):
+  nothing to submit. It reads the build number `+N` from `android/pubspec.yaml`
+  and builds versionCode `N*10+2` (arm64-v8a) and `N*10+3` (x86_64), so `+N`
+  must go up with every release. Google Play keeps the git commit count.
 - Changed the build (new native code, Gradle/Flutter/NDK version, new
-  dependency)? Re-run the local `fdroid build` and `fdroid scanner` first, and
-  keep `srclibs: flutter@` and `ndk:` in step with `FLUTTER_VERSION` in CI
-  and `flutter.ndkVersion`.
+  dependency, the `versionCode` line or `ndk {}` block in `build.gradle.kts`)?
+  The entry's `prebuild` edits those lines: try the build with fdroidserver
+  (`fdroid build`, `fdroid scanner`) before tagging. It reads the Flutter
+  version from `FLUTTER_VERSION` in the CI workflow; the NDK is set in the
+  entry.
 - The F-Droid app id is `at.oe1cko.apexcw` (gradle property `appId` set in
   the entry's `prebuild`); never change the default `at.oe1cko.nextcwtrainer`
   (Play, permanent). After touching `applicationId`/manifest placeholders
@@ -81,7 +83,8 @@ separate (`docs/DECISIONS.md`, "F-Droid distribution"). Betas
 - Keep `build.gradle.kts` `signingConfig` lines single-line (F-Droid strips
   them by regex) and check `./gradlew :app:signingReport` is unchanged.
 - Changed the Play texts or screenshots? Update `fastlane/metadata/android/`
-  too (changelog per release: `changelogs/<versionCode>.txt`, max 500 bytes).
+  too (changelog per release: the F-Droid versionCodes
+  `changelogs/<N*10+2>.txt` and `<N*10+3>.txt`, same text, max 500 bytes).
 
 ## Release consistency check
 Run before every beta or release (CLAUDE.md rule 16); fix drift right away.
