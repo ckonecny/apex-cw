@@ -2518,7 +2518,7 @@ shown word after each step: the logs of main and the branch were identical
 `<KA>`, ⏭, Satz, Nochmal after the end and a single word in Zork, no errors
 in logcat.
 
-## Release review of v1.11.3: three findings (2027-01-01)
+## Release review of v1.11.3: three findings (2027-01-01, PR #214)
 
 - **Keyer mode after the key icon:** every screen that keeps keyer settings of
   its own passes `onSettingsClosed` to `KeyerStatusButton` and re-reads them
