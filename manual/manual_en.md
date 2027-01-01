@@ -1020,7 +1020,7 @@ starts it. **Finish** (left) returns to the start view without a boost. Only
 **Apply** changes speed, spacing or lesson.
 
 ::: {.shots}
-![Result page: accuracy, progress, weak characters](img/en/echo_result.png)
+![Result page: accuracy, first attempts, progress](img/en/echo_result.png)
 
 ![A training-goal suggestion (here: new character)](img/en/echo_result2.png)
 :::

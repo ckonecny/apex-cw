@@ -1,7 +1,7 @@
 # Status
 
 Baseline: Morserino-32 firmware v9.0.0. Repo: ckonecny/apex-cw (public, GPL-3.0).
-Release in progress: v1.11.3 (pubspec 1.11.3+17, notes `docs/release-notes-v1.11.3.md`). Previous: v1.11.2 (2026-11-10); older versions in `docs/STATUS-ARCHIVE.md`.
+Latest: v1.11.3 (2027-01-01, versionCode 585, tag and GitHub release with APK and manual PDFs, notes `docs/release-notes-v1.11.3.md`). Previous: v1.11.2 (2026-11-10); older versions in `docs/STATUS-ARCHIVE.md`.
 
 Open features and bugs: GitHub issues in ckonecny/apex-cw (CLAUDE.md
 rule 12). Finished work: `docs/STATUS-ARCHIVE.md` (rule 13). This file holds
@@ -18,7 +18,6 @@ Prepared: `fastlane/metadata/android/`, draft `fdroid/at.oe1cko.apexcw.yml`; dec
 - Keyer screen (Straight key + adapter): "Rhythm" panel and the settings row "Timing analysis in the CW Keyer" (#164; needs keying by hand on the adapter).
 - Send result page: "Timing" card (#166; same).
 - Not shown: Straight-key-only states (#17), exam result pages, `decoder.png` is the idle decoder.
-- `echo_result.png` (DE+EN): percentage counts characters and has a second line (PR #199).
 - `echo_result2.png`, `hear_result.png`, `hear_start*`/`echo_*` result views: training-goal card and readiness numbers sheet (need played blocks).
 
 ## Phone tests still open
