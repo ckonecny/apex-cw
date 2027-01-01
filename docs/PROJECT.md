@@ -42,7 +42,9 @@ Two scheduled Claude tasks (Claude desktop app, "Scheduled"; they run while the
 app is open) report read-only, without committing or merging anything:
 - `apex-cw-monthly-check`, 1st of each month: open Dependabot PRs with risk
   and a merge order, Dependabot/CodeQL/secret alerts, CI state of `main`, a
-  quick docs check, whether a release or beta is due.
+  quick docs check, whether a release or beta is due, and what is new in the
+  Morserino-32 project that the app could take over (report only, no issues
+  are created).
 - `apex-cw-quarterly-tech-debt`, 2nd of Jan/Apr/Jul/Oct: tech-debt scan,
   per-screen engine config (rule 2), licences, unused dependencies, docs, all
   test suites.
