@@ -1048,7 +1048,7 @@ nächsten Block und startet ihn. **Beenden** (links) kehrt ohne Verstärkung zur
 Startansicht zurück. Tempo, Abstände und Lektion ändert nur **Übernehmen**.
 
 ::: {.shots}
-![Ergebnisseite: Trefferquote, Fortschritt, schwache Zeichen](img/de/echo_result.png)
+![Ergebnisseite: Trefferquote, erste Versuche, Fortschritt](img/de/echo_result.png)
 
 ![Ein Vorschlag zum Trainingsziel (hier: neues Zeichen)](img/de/echo_result2.png)
 :::
