@@ -2533,7 +2533,7 @@ in logcat.
   (`FLUTTER_VERSION`); the path_provider bump had been resolved with a newer
   SDK, which every `pub get` here and in CI silently undid.
 
-## F-Droid merge request (#188, 2026-12-28)
+## F-Droid merge request (#188, 2026-12-28; docs PR #219)
 fdroiddata MR 56702, reworked on the reviewer's request to follow
 `templates/build-flutter.yml`. Replaces the versionCode, auto update, Flutter
 srclib and NDK points of "F-Droid distribution" above.
