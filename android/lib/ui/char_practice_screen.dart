@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../keyer/engine_config.dart';
 import '../content/cw_content.dart' show kochPlayText;
 import '../content/echo_suggestions.dart';
 import '../content/training_profile.dart';
@@ -136,6 +137,22 @@ class _CharPracticeScreenState extends State<CharPracticeScreen> {
     });
     setState(() => _ready = true);
     await _play();
+  }
+
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    final mode = p.getInt('keyerMode') ?? 0;
+    setState(() {
+      if (mode == 4 && _keyerMode != 4) {
+        _measuredWpm = (p.getInt('straightStartWpm') ?? 15).clamp(5, 40);
+      }
+      _keyerMode = mode;
+      _curtisBDit = (p.getInt('curtisBDitTiming') ?? 75).clamp(0, 100);
+      _curtisBDah = (p.getInt('curtisBDahTiming') ?? 45).clamp(0, 100);
+      _acs = (p.getInt('acs') ?? 0).clamp(0, 3);
+    });
   }
 
   @override
@@ -338,7 +355,7 @@ class _CharPracticeScreenState extends State<CharPracticeScreen> {
           onPressed: () => Navigator.maybePop(context),
         ),
         actions: [
-          const KeyerStatusButton(sound: false),
+          KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings),
             const InterferenceButton(),
           IconButton(
             icon: Icon(Icons.settings, color: c.textMuted),

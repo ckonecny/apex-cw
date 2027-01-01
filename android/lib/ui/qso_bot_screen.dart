@@ -134,6 +134,19 @@ class _QsoBotScreenState extends State<QsoBotScreen> with WidgetsBindingObserver
     if (state == AppLifecycleState.paused && _running) _stop();
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    final mode = p.getInt('keyerMode') ?? 0;
+    setState(() {
+      if (mode == 4 && _keyerMode != 4) {
+        _measuredWpm = (p.getInt('straightStartWpm') ?? 15).clamp(5, 40);
+      }
+      _keyerMode = mode;
+    });
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
@@ -524,7 +537,7 @@ class _QsoBotScreenState extends State<QsoBotScreen> with WidgetsBindingObserver
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-            const KeyerStatusButton(sound: false),
+            KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings),
             const InterferenceButton(),
           IconButton(
             icon: Icon(Icons.settings, color: c.textMuted),

@@ -180,6 +180,15 @@ class _AdventureScreenState extends State<AdventureScreen> {
     _init();
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    setState(() => _keyerMode = p.getInt('keyerMode') ?? 0);
+    if (_keyerMode == 4) _followStraightKey(p);
+    await _pushKeyer();
+  }
+
   @override
   void dispose() {
     InterferenceProfile.releaseAmbient(this);
@@ -206,13 +215,7 @@ class _AdventureScreenState extends State<AdventureScreen> {
       _genSub = cwGenEvents.listen(_onGenEvent);
       _keyerMode = p.getInt('keyerMode') ?? 0;
       await _keyerChannel.invokeMethod('setMode', _keyerMode);
-      if (_keyerMode == 4) {
-        // Straight key: the speed is measured; the tempo strip and sheet only show it.
-        _s.straightWpm = (p.getInt('straightStartWpm') ?? 15).clamp(5, 40);
-        _wpmSub = _straightWpmStream.receiveBroadcastStream().listen((w) {
-          if (mounted) setState(() => _s.straightWpm = (w as int).clamp(5, 60));
-        });
-      }
+      if (_keyerMode == 4) _followStraightKey(p);
       await pushKeyerTiming(p);
       await _genChannel.invokeMethod('setPaddleChoice', false);
       await _pushKeyer();
@@ -269,6 +272,15 @@ class _AdventureScreenState extends State<AdventureScreen> {
     await _genChannel.invokeMethod('setWpm', _s.wpm);
     await _genChannel.invokeMethod('setInterCharSpace', _s.interChar);
     await _genChannel.invokeMethod('setInterWordSpace', _s.interWord);
+  }
+
+  // Straight key: the speed is measured; the tempo strip and sheet only show it.
+  void _followStraightKey(SharedPreferences p) {
+    if (_wpmSub != null) return;
+    _s.straightWpm = (p.getInt('straightStartWpm') ?? 15).clamp(5, 40);
+    _wpmSub = _straightWpmStream.receiveBroadcastStream().listen((w) {
+      if (mounted) setState(() => _s.straightWpm = (w as int).clamp(5, 60));
+    });
   }
 
   /// Keying speed and word end. The native side subtracts 1 from the inter-
@@ -771,7 +783,7 @@ class _AdventureScreenState extends State<AdventureScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           actions: [
-            const KeyerStatusButton(sound: false),
+            KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings),
             const InterferenceButton(),
             // Beside a camera cut-out there may be room for four buttons
             // only: help and map then move into the menu.

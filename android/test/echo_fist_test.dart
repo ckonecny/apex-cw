@@ -120,6 +120,22 @@ void main() {
     expect(r.index!, lessThan(60));
   });
 
+  test('a held key stays out of the block (#180)', () {
+    final clean = block(words).report();
+    final b = EchoFistBlock();
+    for (final w in words) {
+      final p = key(w);
+      if (w == 'OE1CKO') {
+        // The last press held for three seconds.
+        p[p.length - 1] = (p.last.$1, p.last.$1 + 3000);
+      }
+      b.addWord(w, p);
+    }
+    final r = b.report();
+    expect(r.index, 100);
+    expect(r.elements, clean.elements - 1);
+  });
+
   test('too few elements gives no index; clear resets', () {
     final b = block(['E', 'T']);
     expect(b.report().index, isNull);

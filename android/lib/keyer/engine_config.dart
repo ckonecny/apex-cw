@@ -36,6 +36,15 @@ Future<void> pushKeyerTiming(SharedPreferences p) async {
   await Channels.keyer.invokeMethod('setAcs', (p.getInt('acs') ?? 0).clamp(0, 3));
 }
 
+/// Back from the keyer settings opened out of a training: reads them again and
+/// pushes them to the shared keyer (rule 2), so the screen does not carry on
+/// with (or push back) what it had before. Returns the preferences.
+Future<SharedPreferences> repushKeyerSettings() async {
+  final p = await SharedPreferences.getInstance();
+  await pushKeyerSettings(p, mode: p.getInt('keyerMode') ?? 0);
+  return p;
+}
+
 /// Keyer [mode], then [pushKeyerTiming].
 Future<void> pushKeyerSettings(SharedPreferences p, {required int mode}) async {
   await Channels.keyer.invokeMethod('setMode', mode);

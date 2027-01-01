@@ -60,6 +60,9 @@ class AudioRouteManager(
         resolveAndApply()
     }
 
+    /** The route in use now, for a page that opens after the last change event. */
+    fun activeLabel(): String = labelFor(activeKind)
+
     // Kinds worth offering in Settings: Auto plus whatever is actually
     // connected right now (no point showing "Bluetooth" if nothing is paired).
     fun listAvailableKinds(): List<Int> {

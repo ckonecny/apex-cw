@@ -77,6 +77,14 @@ class _ExamSendScreenState extends State<ExamSendScreen> {
     _init();
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _keyerMode = (p.getInt('keyerMode') ?? 0).clamp(0, 4));
+    await _pushConfig();
+  }
+
   @override
   void dispose() {
     _cancelRun();
@@ -230,7 +238,7 @@ class _ExamSendScreenState extends State<ExamSendScreen> {
               icon: Icon(Icons.arrow_back, color: c.textMuted),
               onPressed: () => _phase == _Phase.ready ? Navigator.pop(context) : _toReady(),
             ),
-            actions: const [KeyerStatusButton(sound: false)],
+            actions: [KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings)],
           ),
           body: !_ready
               ? const SizedBox.shrink()

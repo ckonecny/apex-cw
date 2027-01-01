@@ -513,7 +513,8 @@ class MainActivity : FlutterActivity() {
                     ))
                     "getOutputDeviceKinds" -> result.success(mapOf(
                         "preferred" to audioRouteManager.getPreferredKind(),
-                        "available" to audioRouteManager.listAvailableKinds()
+                        "available" to audioRouteManager.listAvailableKinds(),
+                        "active" to audioRouteManager.activeLabel()
                     ))
                     "isBluetoothOutput" -> result.success(audioRouteManager.isBluetoothActive())
                     "isKeyAdapterDetected" -> result.success(keyAdapterDevices.isNotEmpty())
