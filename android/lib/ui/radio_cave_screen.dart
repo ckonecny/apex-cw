@@ -75,6 +75,13 @@ class _RadioCaveScreenState extends State<RadioCaveScreen> with WidgetsBindingOb
     _load();
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    setState(() => _keyerMode = p.getInt('keyerMode') ?? 0);
+  }
+
   @override
   void dispose() {
     KeepScreenOn.disable();
@@ -309,7 +316,7 @@ class _RadioCaveScreenState extends State<RadioCaveScreen> with WidgetsBindingOb
               icon: Icon(Icons.arrow_back, color: c.textMuted),
               onPressed: () => Navigator.maybePop(context),
             ),
-            actions: const [KeyerStatusButton(sound: false)],
+            actions: [KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings)],
           ),
           body: !_ready
               ? Center(child: CircularProgressIndicator(color: c.accent))

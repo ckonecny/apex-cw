@@ -54,6 +54,18 @@ void main() {
     expect(calls, contains('setOutputDeviceKind(3)'));
   });
 
+  testWidgets('audio page shows the route that is already active', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('at.oe1cko.nextcwtrainer/settings'),
+        (c) async => c.method == 'getOutputDeviceKinds'
+            ? {'preferred': 0, 'available': [0, 1, 3], 'active': 'Bluetooth'}
+            : null);
+    await t.pumpWidget(const MaterialApp(home: AudioOutputScreen()));
+    await t.pumpAndSettle();
+    expect(find.text('Active: Bluetooth'), findsOneWidget);
+  });
+
   test('two listeners share the one native event sink', () async {
     final a = <Map>[], b = <Map>[];
     final sa = SettingsEvents.stream.listen(a.add);

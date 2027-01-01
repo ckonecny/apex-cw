@@ -8,6 +8,7 @@ import '../theme/theme_controller.dart';
 import 'widgets/setting_rows.dart';
 import 'widgets/tempo_spacing_section.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../keyer/engine_config.dart';
 import '../keyer/morse_decoder.dart';
 import '../content/timing_history.dart';
 import '../keyer/echo_fist.dart';
@@ -828,6 +829,22 @@ class _EchoTrainerScreenState extends State<EchoTrainerScreen> {
     ];
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    final mode = p.getInt('keyerMode') ?? 0;
+    setState(() {
+      if (mode == 4 && _keyerMode != 4) {
+        _measuredWpm = (p.getInt('straightStartWpm') ?? 15).clamp(5, 40);
+      }
+      _keyerMode = mode;
+      _curtisBDitTiming = (p.getInt('curtisBDitTiming') ?? 75).clamp(0, 100);
+      _curtisBDahTiming = (p.getInt('curtisBDahTiming') ?? 45).clamp(0, 100);
+      _acs = (p.getInt('acs') ?? 0).clamp(0, 3);
+    });
+  }
+
   @override
   void dispose() {
     InterferenceProfile.releaseAmbient(this);
@@ -1239,7 +1256,7 @@ class _EchoTrainerScreenState extends State<EchoTrainerScreen> {
           onPressed: () => Navigator.maybePop(context),
         ),
         actions: [
-            KeyerStatusButton(sound: _state == _State.idle && !_showResult, wpm: _answerWpm),
+            KeyerStatusButton(sound: _state == _State.idle && !_showResult, wpm: _answerWpm, onSettingsClosed: _afterKeyerSettings),
             const InterferenceButton(),
           // While a block runs, Stop sits here (where the stats and settings
           // icons are hidden anyway) so the touch paddles can be the last

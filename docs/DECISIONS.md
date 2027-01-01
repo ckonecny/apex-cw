@@ -2517,3 +2517,18 @@ shown word after each step: the logs of main and the branch were identical
 (25,677 lines). On the test phone: highlighting across the lone dash and
 `<KA>`, ⏭, Satz, Nochmal after the end and a single word in Zork, no errors
 in logcat.
+
+## Release review of v1.11.3: three findings (2027-01-01)
+
+- **Keyer mode after the key icon:** every screen that keeps keyer settings of
+  its own passes `onSettingsClosed` to `KeyerStatusButton` and re-reads them
+  (`repushKeyerSettings`, `keyer/engine_config.dart`). Otherwise it pushes the
+  old mode back on the next start (rule 2). A new such screen goes into
+  `test/keyer_return_test.dart`.
+- **Audio output page:** `getOutputDeviceKinds` also returns the active route;
+  route events only report changes, so a card built later never got one.
+- **Geben timing:** the held-key filter of #180 (`maxPressMedians`) now
+  applies to the block report too.
+- `pubspec.lock` is resolved with the Flutter version CI uses
+  (`FLUTTER_VERSION`); the path_provider bump had been resolved with a newer
+  SDK, which every `pub get` here and in CI silently undid.

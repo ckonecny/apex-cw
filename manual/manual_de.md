@@ -1032,7 +1032,8 @@ Nach dem letzten Wort eines Blocks erscheint die Ergebnisseite:
   App den Adapter erst bei diesem ersten Tastendruck erkennt, und bleibt
   bewertet, wenn du den Adapter danach abziehst; am Bildschirm getastete
   Wörter zählen nicht. Wie im CW Keyer zählt eine Pause von mehr als
-  15 Punktlängen innerhalb eines Wortes nicht.
+  15 Punktlängen innerhalb eines Wortes nicht. Ebenso wenig zählt ein
+  Tastendruck, der mehr als achtmal so lang ist wie dein typischer Druck.
 - Die Karte **Tempo und Abstände** (unten, über den Schaltflächen): Regler
   **Geben** und **Hören** (mit dem effektiven Tempo in Klammern) sowie
   **Zeichenabstand**. Die Antwortpause steht nicht hier, sondern im ⚙-Blatt;

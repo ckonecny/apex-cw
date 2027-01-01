@@ -51,6 +51,7 @@ class _AudioOutputCardState extends State<AudioOutputCard> {
     setState(() {
       _kindPref = r['preferred'] as int? ?? 0;
       _kindsAvailable = (r['available'] as List?)?.cast<int>() ?? const [0];
+      _activeLabel = r['active'] as String? ?? _activeLabel;
     });
   }
 

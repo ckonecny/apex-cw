@@ -109,10 +109,17 @@ class EchoFistBlock {
     }
     // Same pause rule as the CW Keyer (#181): a gap of more than
     // [FistAnalyzer.maxGapDits] is a hesitation, not keying, and stays out.
+    // The same for a key held down (#180): presses far beyond the median
+    // press are not keying.
     const keyed = {FistElement.dit, FistElement.dah};
+    final longest = FistAnalyzer.maxPressMedians *
+        fistMedian([for (final m in _marks) if (keyed.contains(m.$1)) m.$2]);
     final marks = [
       for (final m in _marks)
-        if (keyed.contains(m.$1) || m.$2 / unit <= FistAnalyzer.maxGapDits) m,
+        if (keyed.contains(m.$1)
+            ? m.$2 <= longest
+            : m.$2 / unit <= FistAnalyzer.maxGapDits)
+          m,
     ];
     return fistReport(marks, unit);
   }

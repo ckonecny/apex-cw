@@ -99,6 +99,13 @@ class _PileupScreenState extends State<PileupScreen> with WidgetsBindingObserver
     _load();
   }
 
+  // Back from the keyer settings (app bar key icon).
+  Future<void> _afterKeyerSettings() async {
+    final p = await repushKeyerSettings();
+    if (!mounted) return;
+    setState(() => _keyerMode = p.getInt('keyerMode') ?? 0);
+  }
+
   @override
   void dispose() {
     InterferenceProfile.releaseAmbient(this);
@@ -401,7 +408,7 @@ class _PileupScreenState extends State<PileupScreen> with WidgetsBindingObserver
               icon: Icon(Icons.arrow_back, color: c.textMuted),
               onPressed: () => Navigator.maybePop(context),
             ),
-            actions: const [KeyerStatusButton(sound: false), InterferenceButton()],
+            actions: [KeyerStatusButton(sound: false, onSettingsClosed: _afterKeyerSettings), const InterferenceButton()],
           ),
           body: !_ready
               ? Center(child: CircularProgressIndicator(color: c.accent))

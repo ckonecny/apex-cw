@@ -1003,7 +1003,8 @@ After the last word of a block the result page appears:
   adapter, even if the app only recognises the adapter at that first key
   press, and stays rated if you unplug the adapter later; words keyed on the
   screen don't count. As in the CW Keyer, a pause of more than 15 dit lengths
-  inside a word is not counted.
+  inside a word is not counted, nor is a key
+  press more than eight times as long as your typical press.
 - The **speed and spacing** card (at the bottom, above the buttons): sliders
   **Send** and **Listen** (with the effective speed in brackets), plus
   **Character spacing**. The answer pause is not on this screen but in the ⚙
