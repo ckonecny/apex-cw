@@ -55,3 +55,15 @@ v1.8.0 (2026-10-21) note: `insert.py` is stale (anchors no longer match the manu
 and it drops every screenshot block it does not list). Do not run it; add or
 move screenshot blocks in the Markdown files directly. Captions changed that way
 on 2026-10-21: `settings1/2/3`, `hear_trends`, `echo_trends` (both languages).
+
+v1.11.3 (2027-01-01), Send result shot (`echo_result`):
+
+- With the paddle learned from an adapter, `input keyevent` (key.sh) does not
+  reach the keyer. Hold the on-screen paddle instead
+  (`input swipe x y x y <ms>`) and let the keyer make the dits: with a
+  practice set of E and S at 10 WPM, E = 80 ms, S = 560 ms, 0.45 s between
+  characters.
+- `echo_loop.py` reads the screen slowly: set the think time (`echoThinkTime`)
+  to 15 s and the Send speed (`echoAnswerWpmMax`) to 10 for the session.
+- Turn off compact top bar and blue light filter, then restore the prefs.
+

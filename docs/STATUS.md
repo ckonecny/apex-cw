@@ -8,11 +8,11 @@ rule 12). Finished work: `docs/STATUS-ARCHIVE.md` (rule 13). This file holds
 only the current state, organisational steps and hints for the next session.
 
 ## Google Play
-Live in production (reported 2026-11-08): 1.11.1, https://play.google.com/store/apps/details?id=at.oe1cko.nextcwtrainer. Content-rating (IARC) answers must stay accurate when features change.
-Open in the Play Console: upload the v1.11.3 AAB; graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01) if not done yet.
+Production: release of 2026-11-10 (seen in the Play Console 2027-01-01), https://play.google.com/store/apps/details?id=at.oe1cko.nextcwtrainer. Content-rating (IARC) answers must stay accurate when features change.
+Open in the Play Console: upload `releases/apex-cw-v1.11.3.aab` (notes `releases/play-notes-v1.11.3.txt`, local); graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01) if not done yet.
 
 ## F-Droid (issue #188)
-Prepared: `fastlane/metadata/android/`, draft `fdroid/at.oe1cko.apexcw.yml`; decisions in `docs/DECISIONS.md`. Open: finalise the draft at the tag, local `fdroid build` + `fdroid scanner` (Gradle/AGP changed since the last run), MR to fdroiddata; then README, landing page, manual Info (DE+EN).
+Entry `fdroid/at.oe1cko.apexcw.yml` is set to v1.11.3 (versionCode 585), changelogs in `fastlane/`. Open: local `fdroid build` + `fdroid scanner` (Gradle/AGP changed since the last run), MR to fdroiddata; then README, landing page, manual Info (DE+EN). Decisions in `docs/DECISIONS.md`.
 
 ## Manual: pending for next release
 - Keyer screen (Straight key + adapter): "Rhythm" panel and the settings row "Timing analysis in the CW Keyer" (#164; needs keying by hand on the adapter).
