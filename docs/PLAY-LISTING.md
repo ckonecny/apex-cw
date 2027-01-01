@@ -36,6 +36,7 @@ HÖREN
 • Adaptive Vorschläge: nächstes Koch-Zeichen, Farnsworth-Abstände, Tempo, Pausenhinweis – du entscheidest
 • Verwechslungen werden erkannt: Die App zeigt, welche Zeichen du durcheinanderbringst, und übt genau diese Paare
 • Eigene Texte (z. B. Artikel oder Bücher) als CW anhören – auch im Hintergrund bei ausgeschaltetem Bildschirm
+• Audio-Trainer: Gruppe hören, mitdenken, dann die Lösung buchstabiert hören – ohne hinzuschauen
 
 GEBEN
 • Echo-Trainer: Wort hören, zurückgeben, sofortige Bewertung
@@ -87,6 +88,7 @@ LISTEN
 • Adaptive suggestions: next Koch character, Farnsworth spacing, speed, break hint – you decide
 • Mix-ups are tracked: the app shows which characters you confuse and drills exactly those pairs
 • Play your own texts (articles, books) as CW – also in the background with the screen off
+• Audio trainer: hear a group, think along, then hear the solution spelled out – without looking
 
 SEND
 • Echo Trainer: hear a word, key it back, instant grading

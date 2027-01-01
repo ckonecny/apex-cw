@@ -7,6 +7,7 @@ LISTEN
 • Adaptive suggestions: next Koch character, Farnsworth spacing, speed, break hint – you decide
 • Mix-ups are tracked: the app shows which characters you confuse and drills exactly those pairs
 • Play your own texts (articles, books) as CW – also in the background with the screen off
+• Audio trainer: hear a group, think along, then hear the solution spelled out – without looking
 
 SEND
 • Echo Trainer: hear a word, key it back, instant grading
