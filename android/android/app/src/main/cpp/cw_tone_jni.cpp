@@ -17,12 +17,12 @@
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
 
 // gStream is opened, closed and replaced from several threads: the JNI calls
-// (main thread, AudioRouteManager) and AAudio's own error-callback thread (a
-// Bluetooth disconnect raises the error callback and the route change at about
-// the same time). All of it goes through gStreamMutex. The audio data callback
-// never takes it. Closing a stream waits for its callbacks to finish, so the
-// error callback must never BLOCK on the mutex (try_lock only), or the two
-// would wait for each other.
+// (main thread, AudioRouteManager) and the helper thread started by AAudio's
+// error callback (a Bluetooth disconnect raises the error callback and the
+// route change at about the same time). All of it goes through gStreamMutex.
+// The audio data callback never takes it. The error callback itself must not
+// stop or close the stream (AAudio guide: that can deadlock), nor wait for the
+// mutex (closing a stream waits for its callbacks), so it only starts the thread.
 static AAudioStream* gStream = nullptr;
 static std::mutex gStreamMutex;
 static std::atomic<bool>   gPlaying{false};
@@ -160,19 +160,12 @@ static void errorCallback(AAudioStream* stream, void* /*userData*/, aaudio_resul
     LOGE("AAudio error: %s", AAudio_convertResultToText(error));
     // Any AAudio error on this stream (xrun, or AAUDIO_ERROR_DISCONNECTED when
     // the routed device is unplugged/unpaired) leaves the old handle unusable —
-    // restarting it in place doesn't work, a fresh stream must be opened.
-    std::unique_lock<std::mutex> lock(gStreamMutex, std::try_to_lock);
-    if (!lock.owns_lock()) {
-        // Another thread holds the mutex (restart, stop, ...). Never block in
-        // this callback (a closing thread waits for it). Retry from a helper
-        // thread, which may block; the stream check keeps a stale error harmless.
-        std::thread([stream] {
-            std::lock_guard<std::mutex> l(gStreamMutex);
-            reopenIfCurrentLocked(stream);
-        }).detach();
-        return;
-    }
-    reopenIfCurrentLocked(stream);
+    // restarting it in place doesn't work, a fresh stream must be opened. From
+    // another thread; the stream check there keeps a stale error harmless.
+    std::thread([stream] {
+        std::lock_guard<std::mutex> lock(gStreamMutex);
+        reopenIfCurrentLocked(stream);
+    }).detach();
 }
 
 extern "C" {
