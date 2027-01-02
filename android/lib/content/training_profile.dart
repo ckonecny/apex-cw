@@ -17,6 +17,10 @@ class TrainingProfile {
   static const keyer = 'keyer';
   static const trx = 'trx';
 
+  /// Character spacing the trainings start with (their word gap:
+  /// [defaultInterWord]).
+  static const defaultInterChar = 28;
+
   /// Firmware default 7 dits for keying; the trainings keep the app's 40.
   static int defaultInterWord(String kind) => (kind == keyer || kind == trx) ? 7 : 40;
 

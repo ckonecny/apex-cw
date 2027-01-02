@@ -61,7 +61,6 @@ class CwGenerator(
     @Volatile var wpm: Int = 20
     @Volatile var kochLevel: Int = 5          // how many Koch chars are active (2..kochChars.size)
     @Volatile var mode: Mode = Mode.RANDOM_CHARS
-    @Volatile var farnsworthWpm: Int = 0      // 0 = disabled; >0 = letter speed stays wpm, spacing uses this
 
     // Extended settings
     // Matches the real M32 preferences exactly: absolute gap length in dits
@@ -69,7 +68,6 @@ class CwGenerator(
     // — NOT a multiplier.
     @Volatile var interCharSpace: Int = 3     // total inter-character gap, in dits
     @Volatile var interWordSpace: Int = 7     // total inter-word gap, in dits
-    @Volatile var eachWordTwice: Boolean = false
     @Volatile var groupLength: Int = 5        // random char group length (minimum)
     @Volatile var groupLengthMax: Int = 0     // 0 = same as groupLength (fixed length)
     // "Random Groups" (M32 posRandomOption): which subset of the alphabet the
@@ -81,9 +79,8 @@ class CwGenerator(
     @Volatile var wordLengthMin: Int = 0      // 0 = no filter
     @Volatile var wordLanguage: Int = 0       // 0 = English, 1 = German (bundled frequency lists)
     @Volatile var abbrevLengthMin: Int = 0    // real length, 0 = no filter
-    @Volatile var stopAfterItem: Boolean = false  // Morserino "Stop<>Next": false=continue, true=stop after one item
     @Volatile var abbrevLengthMax: Int = 0    // 0 = no filter (M32 "Length Abbrev")
-    @Volatile var maxWords: Int = 0           // 0 = unlimited (M32 "Max # of Words"); ignored when stopAfterItem is on
+
 
     // Set by the Koch Trainer screen only (matches the real device's "kochActive" flag,
     // toggled when entering Koch Trainer's own nested Generator/Echo submenus): filters
@@ -107,16 +104,8 @@ class CwGenerator(
     // ── Callbacks (called on generator thread — use runOnUiThread for UI) ──────
     var onChar:    ((String) -> Unit)? = null   // each character/prosign played
     var onWord:    ((String) -> Unit)? = null   // each complete word
-    var onDone:    ((Boolean) -> Unit)? = null  // playback finished; param = stopped because "Max # of Words" was reached
-    var onWaiting: (() -> Unit)?       = null   // paused after a word, awaiting paddle choice (stopAfterItem)
+    var onDone:    (() -> Unit)? = null         // playback finished
     var onElement: ((Int, Boolean) -> Unit)? = null // element idx within the current char; true=key-down, false=key-up
-
-    // Set true by the generator thread after a word when stopAfterItem is on; cleared by
-    // choosePaddle(). Mirrors the real M32: dit=repeat word, dah=next word (see morseGenerator
-    // case in m32_v6.ino — autoStop halt/repeatword/nextword).
-    @Volatile var awaitingChoice = false
-        private set
-    @Volatile private var pendingRepeat = false
 
     // ── Koch order — settable from Dart (Koch Sequence: M32/LCWO/CW Academy/
     // LICW/Custom). Defaults to the M32 native order, 51 entries, verified
@@ -191,11 +180,11 @@ class CwGenerator(
         private set
 
     // Bumped on every stop()/start()/playOne() call. A thread only fires its
-    // callbacks (onWord/onChar/onWaiting/onDone) while its OWN snapshot still
+    // callbacks (onWord/onChar/onDone) while its OWN snapshot still
     // equals the live counter — once stop() bumps it, an already-interrupted
     // thread's still-in-flight finally block is silenced instead of firing a
     // stale event into whatever session started next. Without this, a delayed
-    // onDone from a just-stopped generatorLoop() could arrive a few
+    // onDone from a just-stopped playback could arrive a few
     // milliseconds into the NEXT session and get mistaken for that session's
     // own completion (e.g. the start marker's playOne() completing before it
     // actually played, or the new session ending itself right after start) —
@@ -273,16 +262,6 @@ class CwGenerator(
         }
     }
 
-    fun start() {
-        if (running) return
-        val t = newTrack()
-        running = true
-        out.setRx(true)
-        thread = Thread({ generatorLoop(t) }, "cw-generator").also {
-            it.isDaemon = true; it.start()
-        }
-    }
-
     fun stop() {
         // Under the lock, so a stalled thread can't renew its epoch in between (#192).
         synchronized(this) {
@@ -292,64 +271,6 @@ class CwGenerator(
         }
         thread?.interrupt()
         out.setRx(false)
-    }
-
-    /** Called from a dit/dah key press while awaitingChoice: dit(repeat=true)=same word, dah(repeat=false)=next word. */
-    fun choosePaddle(repeat: Boolean) {
-        if (!awaitingChoice) return
-        pendingRepeat = repeat
-        awaitingChoice = false
-    }
-
-    // ── Main loop ─────────────────────────────────────────────────────────────
-    private fun generatorLoop(t: Track) {
-        var stoppedByMaxWords = false
-        try {
-            var lastText: String? = null
-            var repeatNext = false
-            var wordCount = 0
-            // isCurrent(t), not just `running`: once stop() has been followed by
-            // the next start(), `running` belongs to that one (#192).
-            while (isCurrent(t)) {
-                val text = if (repeatNext && lastText != null) lastText!! else nextContent()
-                lastText = text
-                repeatNext = false
-                wordCount++
-
-                playWord(text, t)
-                if (eachWordTwice && isCurrent(t)) {
-                    key(t, false, jitterGap(ditMs() * wordGapExtra()))
-                    playWord(text, t)
-                }
-
-                if (!isCurrent(t)) break
-
-                if (stopAfterItem) {
-                    // Pause and wait for the operator's paddle choice (dit=repeat, dah=next),
-                    // exactly like the real device's autoStop "halt" state.
-                    drain(t)
-                    awaitingChoice = true
-                    if (t.gen == generation) onWaiting?.invoke()
-                    while (awaitingChoice && isCurrent(t)) Thread.sleep(20)
-                    repeatNext = pendingRepeat
-                } else if (maxWords > 0 && wordCount >= maxWords) {
-                    // "Max # of Words": stops the generator, like the real device's
-                    // maxSequence limit — not applied together with Stop<Next>Rep,
-                    // matching "no maxSequence in autostop mode".
-                    drain(t)
-                    if (t.gen == generation) running = false
-                    stoppedByMaxWords = true
-                    break
-                } else {
-                    key(t, false, jitterGap(ditMs() * wordGapExtra()))
-                }
-            }
-        } catch (_: InterruptedException) {
-            Thread.currentThread().interrupt()
-        } finally {
-            awaitingChoice = false
-            if (t.gen == generation) { out.setRx(false); onDone?.invoke(stoppedByMaxWords) }
-        }
     }
 
     // ── Content generation ────────────────────────────────────────────────────
@@ -671,7 +592,7 @@ class CwGenerator(
         if (t.gen != generation) return
         running = false
         out.setRx(false)
-        onDone?.invoke(false)
+        onDone?.invoke()
     }
 
     /** Runs [action] when playback reaches the current end of the queue. */

@@ -7,11 +7,11 @@ Dart files are given relative to `android/` (e.g. `lib/...`).
 
 | Original module | Android module | Status |
 |---|---|---|
-| `m32_v6.ino` generateCW()/fetchNewWord() | `CwGenerator.kt` | Done, audited line by line 2026-10-12 (DECISIONS "Generator audit") |
+| `m32_v6.ino` generateCW()/fetchNewWord() | `CwGenerator.kt` | Done, audited line by line 2026-10-12 (DECISIONS "Generator audit"); the continuous run mode is not ported, the screens play item by item (#229) |
 | `m32_v6.ino` doPaddleIambic() (keyer state machine, CurtisB, ACS) | `CwKeyer.kt` | Done, audited 2026-10-12 (DECISIONS "Keyer audit") |
 | `m32_v6.ino` echoTrainerEval() | `lib/ui/echo_trainer_screen.dart` | Done (Echo Speed Max as "Gebe-Tempo"; Adaptive Speed differs, see DECISIONS) |
 | `MorseDecoder.cpp` (CWtree decode) | `lib/keyer/morse_decoder.dart` | Done (pattern-table lookup, not the literal tree) |
-| `MorsePreferences.cpp` Koch class / prefs | `lib/content/cw_content.dart`, `lib/ui/settings_screen.dart` | Done, except Koch prosign-tail extension |
+| `MorsePreferences.cpp` Koch class / prefs | `lib/content/cw_content.dart`, `lib/ui/settings_screen.dart` | Done (prosign tail: see DECISIONS "Koch sequences") |
 | `callsign_prefixes.h` / getRandomCall() | `CallsignData.kt` | Done |
 | `english_words.h`, `abbrev.h` | `CwGenerator.kt` (word/abbrev lists) | Done |
 | `MorseOutput.cpp` sidetone + envelope | `cw_tone_jni.cpp` (AAudio) | Done (pitch, softness, shift), audited 2026-10-12 |

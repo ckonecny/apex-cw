@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../content/training_profile.dart';
 import '../l10n/strings.dart';
 import '../theme/app_colors.dart';
 import '../util/interference_profile.dart';
@@ -77,11 +78,12 @@ class _InterferenceSettingsCardState extends State<InterferenceSettingsCard> {
     await _gen.invokeMethod('setWpm', wpm);
     await _gen.invokeMethod(
       'setInterCharSpace',
-      (prefs.getInt('profile.hear.interCharSpace') ?? 3).clamp(3, 45),
+      (prefs.getInt('profile.hear.interCharSpace') ?? TrainingProfile.defaultInterChar).clamp(3, 45),
     );
     await _gen.invokeMethod(
       'setInterWordSpace',
-      (prefs.getInt('profile.hear.interWordSpace') ?? 7).clamp(6, 105),
+      (prefs.getInt('profile.hear.interWordSpace') ??
+              TrainingProfile.defaultInterWord(TrainingProfile.hear)).clamp(6, 105),
     );
     await _p.push();
     if (!mounted) return;

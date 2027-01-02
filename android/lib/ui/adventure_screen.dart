@@ -73,8 +73,9 @@ class AdventureSettings {
       // First visit: start from the Hören profile's speed and spacing.
       final hear = await TrainingProfile.open(TrainingProfile.hear);
       await p.setInt('adv.wpm', TrainingProfile.clampWpm(hear.getInt('wpm')));
-      await p.setInt('adv.interCharSpace', (hear.getInt('interCharSpace') ?? 3).clamp(3, 45));
-      await p.setInt('adv.interWordSpace', (hear.getInt('interWordSpace') ?? 7).clamp(6, 105));
+      await p.setInt('adv.interCharSpace', (hear.getInt('interCharSpace') ?? TrainingProfile.defaultInterChar).clamp(3, 45));
+      await p.setInt('adv.interWordSpace', (hear.getInt('interWordSpace') ??
+              TrainingProfile.defaultInterWord(TrainingProfile.hear)).clamp(6, 105));
     }
     s.wpm = TrainingProfile.clampWpm(p.getInt('adv.wpm'));
     s.interChar = (p.getInt('adv.interCharSpace') ?? 3).clamp(3, 45);
