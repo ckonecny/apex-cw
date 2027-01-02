@@ -28,6 +28,8 @@ import 'package:next_cw_trainer/ui/radio_cave_screen.dart';
 import 'package:next_cw_trainer/ui/wifi_trx_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'own_text_fake.dart';
+
 /// The user's settings, all different from the defaults.
 const _prefs = <String, Object>{
   'wpm': 23,
@@ -146,6 +148,20 @@ void main() {
           reason: '${e.key} sent: ${calls.join(' | ')}');
     });
   }
+
+  // Own texts keep their own speed and spacing (own.*).
+  testWidgets('own_text_player: its own speed and spacing, and the tone', (tester) async {
+    SharedPreferences.setMockInitialValues(
+        {..._prefs, 'own.wpm': 31, 'own.interCharSpace': 5, 'own.interWordSpace': 17});
+    await open(tester, ownTextPlayer());
+    expectAll([
+      ..._toneCalls,
+      'cw_generator.setWpm(31)',
+      'cw_generator.setInterCharSpace(5)',
+      'cw_generator.setInterWordSpace(17)',
+    ], 'own_text_player');
+    await tester.pumpWidget(const SizedBox());
+  });
 
   // Two phases: it plays the character through the generator (speed from the
   // settings), and sets the keyer speed only right before the answer.

@@ -40,6 +40,8 @@ import 'package:next_cw_trainer/ui/settings_screen.dart';
 import 'package:next_cw_trainer/ui/wifi_trx_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'own_text_fake.dart';
+
 const _update = bool.fromEnvironment('UPDATE_TRACE');
 
 /// The user's settings, all different from the defaults, so a screen that
@@ -154,6 +156,7 @@ final _cases = <String, _Case>{
   'morse_chart_tap': _Case(() => const MorseChartScreen(), (t, s) => _tapText(t, s, 'K')),
   'morse_tree': _Case(() => const MorseTreeScreen()),
   'morsel': _Case(() => const MorselScreen()),
+  'own_text_player': _Case(ownTextPlayer),
   'pileup': _Case(() => const PileupScreen()),
   'q_groups': _Case(() => const QGroupsScreen()),
   'qso_bot': _Case(() => const QsoBotScreen()),
@@ -176,6 +179,7 @@ final _cases = <String, _Case>{
     'maze_trailblazer': () => const MazeGameScreen(game: MazeGame.trailblazer),
     'memory_chain': () => const MemoryChainScreen(),
     'morsel': () => const MorselScreen(),
+    'own_text_player': ownTextPlayer,
     'pileup': () => const PileupScreen(),
     'radio_cave': () => const RadioCaveScreen(),
   }.entries)
