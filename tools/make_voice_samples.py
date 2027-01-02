@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Generates the spelling-alphabet voice samples for the audio trainer (#139).
 
-The samples are synthesised once, offline, with Piper and the voice
-"en_US-ljspeech-high". That voice was trained from scratch on the LJ Speech
-dataset, which is in the public domain (Piper MODEL_CARD: "License: public
-domain"), so the generated audio is unencumbered and falls under the app's
-licence, GPL-3.0-or-later (CLAUDE.md rule 11). Piper itself is only a build
-tool and is not shipped. Other Piper voices were rejected: ryan and hfc_* are
-CC BY-NC-SA, and joe/amy/libritts_r are fine-tuned from the lessac voice,
-whose licence is not clear.
+The samples are synthesised once, offline, with Piper and the voices
+"en_US-kristin-medium" and "en_US-bryce-medium". Their Piper model cards state
+public-domain training data (kristin: LibriVox recordings, bryce: the author's
+own recordings), so the generated audio falls under the app's licence,
+GPL-3.0-or-later (CLAUDE.md rule 11). Piper itself is only a build tool and is
+not shipped. Rejected voices: ryan and hfc_* are CC BY-NC-SA, and
+joe/amy/mike/libritts_r are fine-tuned from the lessac voice, whose licence is
+not clear. Details: docs/DECISIONS.md.
 
     python3 -m venv venv && venv/bin/pip install piper-tts
     venv/bin/python tools/make_voice_samples.py MODEL.onnx OUT_DIR [symbols|prosigns]
