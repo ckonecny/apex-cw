@@ -240,13 +240,12 @@ class MainActivity : FlutterActivity() {
                     genEventSink = events
                     generator.onChar    = { ch -> runOnUiThread { events.success(mapOf("type" to "char",    "value" to ch)) } }
                     generator.onWord    = { w  -> runOnUiThread { events.success(mapOf("type" to "word",    "value" to w))  } }
-                    generator.onDone    = { maxWords -> runOnUiThread { events.success(mapOf("type" to "done", "value" to (if (maxWords) "maxWords" else ""))) } }
-                    generator.onWaiting = {      runOnUiThread { events.success(mapOf("type" to "waiting", "value" to ""))  } }
+                    generator.onDone    = {      runOnUiThread { events.success(mapOf("type" to "done",    "value" to ""))  } }
                     generator.onElement = { idx, on -> runOnUiThread { events.success(mapOf("type" to (if (on) "elementOn" else "elementOff"), "value" to "$idx")) } }
                 }
                 override fun onCancel(args: Any?) {
                     genEventSink = null
-                    generator.onChar = null; generator.onWord = null; generator.onDone = null; generator.onWaiting = null; generator.onElement = null
+                    generator.onChar = null; generator.onWord = null; generator.onDone = null; generator.onElement = null
                 }
             })
 
@@ -332,34 +331,6 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, GEN_CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "start" -> {
-                        keyer.stop()
-                        @Suppress("UNCHECKED_CAST")
-                        val args  = call.arguments as? Map<String, Any>
-                        generator.wpm            = (args?.get("wpm")            as? Number)?.toInt() ?: 20
-                        generator.kochLevel      = (args?.get("kochLevel")      as? Number)?.toInt() ?: 5
-                        generator.mode           = CwGenerator.Mode.entries
-                            .getOrElse((args?.get("mode") as? Number)?.toInt() ?: 0) { CwGenerator.Mode.RANDOM_CHARS }
-                        generator.interCharSpace = (args?.get("interCharSpace") as? Number)?.toInt() ?: 3
-                        generator.interWordSpace = (args?.get("interWordSpace") as? Number)?.toInt() ?: 7
-                        generator.eachWordTwice  = args?.get("eachWordTwice")  as? Boolean ?: false
-                        generator.groupLength    = (args?.get("groupLength")    as? Number)?.toInt() ?: 5
-                        generator.groupLengthMax = (args?.get("groupLengthMax") as? Number)?.toInt() ?: 0
-                        generator.wordLengthMin  = (args?.get("wordLengthMin")  as? Number)?.toInt() ?: 0
-                        generator.abbrevLengthMin = (args?.get("abbrevLengthMin") as? Number)?.toInt() ?: 0
-                        generator.randomOption   = (args?.get("randomOption")   as? Number)?.toInt() ?: 0
-                        generator.wordLengthMax  = (args?.get("wordLengthMax")  as? Number)?.toInt() ?: 0
-                        generator.wordLanguage   = (args?.get("wordLanguage")   as? Number)?.toInt() ?: 0
-                        generator.stopAfterItem  = args?.get("stopAfterItem") as? Boolean ?: false
-                        generator.abbrevLengthMax = (args?.get("abbrevLengthMax") as? Number)?.toInt() ?: 0
-                        generator.maxWords        = (args?.get("maxWords")        as? Number)?.toInt() ?: 0
-                        generator.callLengthOpt   = (args?.get("callLengthOpt")   as? Number)?.toInt() ?: 0
-                        generator.callRegionOpt   = (args?.get("callRegionOpt")   as? Number)?.toInt() ?: 0
-                        generator.callCommonOnly  = args?.get("callCommonOnly")  as? Boolean ?: false
-                        generator.kochActive      = args?.get("kochActive")      as? Boolean ?: false
-                        generator.start()
-                        result.success(null)
-                    }
                     "stop"    -> { generator.stop(); keyer.start(); result.success(null) }
                     // Abort a playOne() without touching the keyer (tap on the character playback tile).
                     "stopOne" -> { generator.stop(); result.success(null) }
@@ -703,12 +674,6 @@ class MainActivity : FlutterActivity() {
         if (isDit || isDah) {
             val down = event.action == KeyEvent.ACTION_DOWN
             if (down) noteKeyAdapter(event)
-            // Generator paused after a word (Stop<Next>Rep): dit=repeat, dah=next — matches
-            // the real device's paddle-driven autoStop, not the keyer.
-            if (down && generator.awaitingChoice) {
-                generator.choosePaddle(isDit)
-                return true
-            }
             if (paddleChoiceActive) {
                 if (down && event.repeatCount == 0) {
                     runOnUiThread {
