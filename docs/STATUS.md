@@ -21,6 +21,7 @@ Merge request open since 2026-11-10: https://gitlab.com/fdroid/fdroiddata/-/merg
 - `echo_result2.png`, `hear_result.png`, `hear_start*`/`echo_*` result views: training-goal card and readiness numbers sheet (need played blocks).
 
 ## Phone tests still open
+- Stream reopen off the AAudio error callback (#226): Bluetooth off/on tested OK (2027-01-02, own texts); USB audio not tried.
 - Release review fixes (PR #214): key icon on a training screen with a changed keyer mode; audio output page with Bluetooth.
 - Prosign set (#156): tiles, typing keyboard row, chart, tree row, audio trainer with the set and spoken meanings for AR, BT, HH, SOS.
 - Confirmation tones (#136): four choices, right → wrong preview, level against the sidetone, sound in Echo Trainer, Hören typing, Geben, character practice.
