@@ -2,7 +2,8 @@
 // The app is GPL-3.0-or-later, so everything it ships must be compatible.
 // These tests fail when something new arrives whose licence hasn't been
 // checked: a pub package with an unknown or incompatible licence, a file
-// under assets/ that no registered licence covers, or a Gradle library.
+// under assets/ or res/raw that no registered licence covers, or a Gradle
+// library.
 // A failure is a stop sign, not a chore: check the licence first, and if it
 // is incompatible, don't use the thing.
 import 'dart:convert';
@@ -49,6 +50,17 @@ const _assetLicences = <String, String>{
   'assets/fonts/OFL-DMSans.txt': 'DM Sans (font)',
   'assets/licenses/GPL-3.0.txt': 'APEX CW',
   'assets/words/': 'FrequencyWords (word lists)',
+};
+
+// The same for the Android resources in res/raw (sounds), which are not
+// Flutter assets. Voices are listed one by one: another voice is another
+// licence question. keep.xml is the resource shrinker's list, not content.
+const _rawDir = 'android/app/src/main/res/raw';
+const _rawLicences = <String, String>{
+  'confirm_': 'APEX CW', // own sounds, tools/make_confirm_tones.py
+  'prosign_tone_': 'APEX CW', // own sounds, tools/make_prosign_tones.py
+  'voice_kristin_': 'APEX CW', // Piper, public-domain voice model
+  'voice_bryce_': 'APEX CW', // Piper, public-domain voice model
 };
 
 // Gradle libraries (implementation/api/...) that have been licence-checked.
@@ -119,6 +131,26 @@ void main() {
         .expand((e) => e.packages)
         .toSet();
     expect(registered, containsAll(_assetLicences.values.toSet()));
+  });
+
+  test('every res/raw file is covered by a registered licence', () async {
+    final names = Directory(_rawDir)
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last)
+        .where((n) => n != '.DS_Store' && n != 'keep.xml')
+        .toList();
+    expect(names, isNotEmpty);
+    expect(
+        names.where((n) => !_rawLicences.keys.any(n.startsWith)), isEmpty,
+        reason: 'New sound or raw resource: check its licence, name it in '
+            'lib/licenses.dart and add it to _rawLicences.');
+
+    registerAppLicenses();
+    final registered = (await LicenseRegistry.licenses.toList())
+        .expand((e) => e.packages)
+        .toSet();
+    expect(registered, containsAll(_rawLicences.values.toSet()));
   });
 
   test('Gradle libraries are licence-checked', () {
