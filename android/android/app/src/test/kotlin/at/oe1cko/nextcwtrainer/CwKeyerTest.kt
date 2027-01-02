@@ -152,4 +152,65 @@ class CwKeyerTest {
         k.stop()
         assertTrue(got.toString(), got.contains("·"))
     }
+
+    // ── Straight key ────────────────────────────────────────────────────────
+
+    private fun straightRig() = Rig(CwKeyer.Mode.STRAIGHT).also {
+        it.keyer.straightStartWpm = 20
+    }
+
+    @Test fun straightKeyDrivesTheToneAndDecodes() {
+        val r = straightRig()
+        r.run(30, at(0, true, false))
+        assertTrue(r.sink.on)
+        r.run(30)                                    // released at 60 ms
+        r.run(600, at(0, false, false))
+        assertFalse(r.sink.on)
+        assertEquals("·   ", r.out.toString())
+    }
+
+    @Test fun straightKeyIgnoresTheConfiguredWpm() {
+        val r = straightRig()
+        r.keyer.wpm = 40
+        r.run(900, at(0, true, false), at(180, false, false))
+        assertTrue(r.out.toString(), r.out.startsWith("—"))
+    }
+
+    @Test fun straightWordGapDitsSetTheEchoWordEnd() {
+        val r = straightRig()
+        r.keyer.straightWordGapDits = 10             // 600 ms
+        r.run(600, at(0, true, false), at(60, false, false))
+        assertEquals("· ", r.out.toString())
+        r.run(100)
+        assertEquals("·   ", r.out.toString())
+    }
+
+    @Test fun straightKeyReportsEdgesWithTheEventTime() {
+        val r = straightRig()
+        val edges = mutableListOf<Pair<Boolean, Long>>()
+        r.keyer.onStraightEdge = { down, t -> edges += down to t }
+        r.keyer.setInputs(true, false, 500)
+        r.keyer.setInputs(true, false, 520)          // no edge
+        r.keyer.setInputs(false, false, 560)
+        r.keyer.setInputs(true, false)               // on-screen key: no stamp
+        assertEquals(listOf(true to 500L, false to 560L), edges)
+    }
+
+    @Test fun straightKeyReportsTheMeasuredSpeedOnlyOnChange() {
+        val r = straightRig()
+        val speeds = mutableListOf<Int>()
+        r.keyer.onMeasuredWpm = { speeds += it }
+        r.run(100)
+        assertEquals(listOf(20), speeds)
+        r.keyer.resendMeasuredWpm()
+        r.run(10)
+        assertEquals(listOf(20, 20), speeds)
+    }
+
+    @Test fun stopReleasesAHeldStraightKey() {
+        val r = straightRig()
+        r.run(30, at(0, true, false))
+        r.keyer.stop()
+        assertFalse(r.sink.on)
+    }
 }

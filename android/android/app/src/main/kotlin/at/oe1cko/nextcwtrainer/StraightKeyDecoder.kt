@@ -14,7 +14,8 @@ import kotlin.math.sqrt
  *
  * Differences from the firmware: no noise blanker (touch and phone inputs do
  * not bounce) and the start speed is a parameter (the firmware starts at fixed
- * values and never reads its configured WPM).
+ * values and never reads its configured WPM). The dit/dah threshold uses the exact dah/dit
+ * ratio, the firmware an integer division (kept on purpose, DECISIONS.md).
  */
 class StraightKeyDecoder {
 
