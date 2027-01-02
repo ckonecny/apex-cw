@@ -2551,3 +2551,6 @@ srclib and NDK points of "F-Droid distribution" above.
 
 ## Continuous generator path removed (#229, 2027-01-02)
 Dart never called the generator's `start`: every screen drives its own loop with `playOne`/`playPatterns` and `getNextContent`. Removed `CwGenerator.start()` and `generatorLoop()` with what only they reached (Stop<Next>Rep and its paddle choice, each word twice, max words, the `waiting` event) and the unused `farnsworthWpm`. Older entries above that mention them describe the state of their time. Paddle choice in Listen is `setPaddleChoice` and stays.
+
+## Built-in Kotlin, old DSL still on (#230, 2027-01-02)
+`android.builtInKotlin=true` (AGP compiles Kotlin; needs Flutter 3.47+). The app and the plugins in use no longer apply the Kotlin Gradle plugin; the version line in `settings.gradle.kts` (`apply false`) stays and picks the Kotlin version. `android.newDsl=false` has to stay: with `true`, the Flutter Gradle plugin of 3.47.3 fails (`ApplicationExtensionImpl` cannot be cast to `AbstractAppExtension`). Remove it once Flutter supports the new DSL, at the latest before AGP 10. The F-Droid build with this setting has not been tried with fdroidserver.
