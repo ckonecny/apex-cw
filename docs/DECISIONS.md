@@ -2549,3 +2549,5 @@ srclib and NDK points of "F-Droid distribution" above.
   preferred. As proposed it uses `android.applicationVariants`, an old AGP API:
   do not copy it unchanged (CLAUDE.md rule 14).
 
+## Continuous generator path removed (#229, 2027-01-02)
+Dart never called the generator's `start`: every screen drives its own loop with `playOne`/`playPatterns` and `getNextContent`. Removed `CwGenerator.start()` and `generatorLoop()` with what only they reached (Stop<Next>Rep and its paddle choice, each word twice, max words, the `waiting` event) and the unused `farnsworthWpm`. Older entries above that mention them describe the state of their time. Paddle choice in Listen is `setPaddleChoice` and stays.
