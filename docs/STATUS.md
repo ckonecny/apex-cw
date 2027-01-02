@@ -8,8 +8,8 @@ rule 12). Finished work: `docs/STATUS-ARCHIVE.md` (rule 13). This file holds
 only the current state, organisational steps and hints for the next session.
 
 ## Google Play
-Production: release of 2026-11-10 (seen in the Play Console 2027-01-01), https://play.google.com/store/apps/details?id=at.oe1cko.nextcwtrainer. Content-rating (IARC) answers must stay accurate when features change.
-v1.11.3 (versionCode 585) uploaded to the Play Console 2027-01-01, not yet public. Open there: graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01) if not done yet.
+Production: v1.11.3 (versionCode 585), live (user, 2027-01-02), https://play.google.com/store/apps/details?id=at.oe1cko.nextcwtrainer. Content-rating (IARC) answers must stay accurate when features change.
+Open in the Play Console if not done yet: graphics, shots (`store/out/*`) and listing texts (`docs/PLAY-LISTING.md`, DE+EN; audio-trainer line added 2027-01-01).
 
 ## F-Droid (issue #188)
 Merge request open since 2026-11-10: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56702 (v1.11.2, versionCode 162/163). Reviewer requests answered 2026-12-28/29, pipeline green, waiting for the reviewer. Auto update from tags is set up, so v1.11.3 (172/173) should follow by itself after the merge; its build with the newer AGP/Gradle has not been tried with fdroidserver (optional). After listing: README, landing page, manual Info (DE+EN). Decisions in `docs/DECISIONS.md`.

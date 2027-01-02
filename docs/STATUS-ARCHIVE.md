@@ -935,3 +935,5 @@ Tagged and GitHub release published 2026-11-10 (APK only). Not confirmed here: m
 
 ### Launcher shortcuts (#151, merged #153, beta `v1.10.0-beta1`)
 Built: dynamic shortcuts, user's choice and order in Settings → Appearance → App shortcuts (8 on offer, 4 on by default), manual DE+EN, tests. First version (fixed five) checked on the test phone: works, launcher shows four. Settings screen checked on the test phone (2026-10-25).
+
+- 2027-01-02: v1.11.3 (versionCode 585, uploaded 2027-01-01) is live on Google Play.
