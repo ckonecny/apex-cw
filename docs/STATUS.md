@@ -14,6 +14,8 @@ v1.11.3 (versionCode 585) uploaded to the Play Console 2027-01-01, not yet publi
 ## F-Droid (issue #188)
 Merge request open since 2026-11-10: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56702 (v1.11.2, versionCode 162/163). Reviewer requests answered 2026-12-28/29, pipeline green, waiting for the reviewer. Auto update from tags is set up, so v1.11.3 (172/173) should follow by itself after the merge; its build with the newer AGP/Gradle has not been tried with fdroidserver (optional). After listing: README, landing page, manual Info (DE+EN). Decisions in `docs/DECISIONS.md`.
 
+Before the next release tag: try the F-Droid build with fdroidserver, built-in Kotlin is on since #230.
+
 ## Manual: pending for next release
 - Keyer screen (Straight key + adapter): "Rhythm" panel and the settings row "Timing analysis in the CW Keyer" (#164; needs keying by hand on the adapter).
 - Send result page: "Timing" card (#166; same).

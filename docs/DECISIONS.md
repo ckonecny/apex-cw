@@ -2549,3 +2549,6 @@ srclib and NDK points of "F-Droid distribution" above.
   preferred. As proposed it uses `android.applicationVariants`, an old AGP API:
   do not copy it unchanged (CLAUDE.md rule 14).
 
+
+## Built-in Kotlin, old DSL still on (#230, 2027-01-02)
+`android.builtInKotlin=true` (AGP compiles Kotlin; needs Flutter 3.47+). The app and the plugins in use no longer apply the Kotlin Gradle plugin; the version line in `settings.gradle.kts` (`apply false`) stays and picks the Kotlin version. `android.newDsl=false` has to stay: with `true`, the Flutter Gradle plugin of 3.47.3 fails (`ApplicationExtensionImpl` cannot be cast to `AbstractAppExtension`). Remove it once Flutter supports the new DSL, at the latest before AGP 10. The F-Droid build with this setting has not been tried with fdroidserver.
