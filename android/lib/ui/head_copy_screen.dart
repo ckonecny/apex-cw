@@ -47,8 +47,9 @@ class HcSettings {
       // First visit: start from the Hören profile's speed and spacing.
       final hear = await TrainingProfile.open(TrainingProfile.hear);
       await p.setInt('hc.wpm', TrainingProfile.clampWpm(hear.getInt('wpm')));
-      await p.setInt('hc.interCharSpace', (hear.getInt('interCharSpace') ?? 3).clamp(3, 45));
-      await p.setInt('hc.interWordSpace', (hear.getInt('interWordSpace') ?? 7).clamp(6, 105));
+      await p.setInt('hc.interCharSpace', (hear.getInt('interCharSpace') ?? TrainingProfile.defaultInterChar).clamp(3, 45));
+      await p.setInt('hc.interWordSpace', (hear.getInt('interWordSpace') ??
+              TrainingProfile.defaultInterWord(TrainingProfile.hear)).clamp(6, 105));
     }
     final s = HcSettings();
     s.lang = (p.getInt('hc.lang') ?? Strings.lang.value).clamp(0, 1);

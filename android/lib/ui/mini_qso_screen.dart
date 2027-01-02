@@ -49,8 +49,9 @@ class MqSettings {
       // First visit: start from the Hören profile's speed and spacing.
       final hear = await TrainingProfile.open(TrainingProfile.hear);
       await p.setInt('mq.wpm', TrainingProfile.clampWpm(hear.getInt('wpm')));
-      await p.setInt('mq.interCharSpace', (hear.getInt('interCharSpace') ?? 3).clamp(3, 45));
-      await p.setInt('mq.interWordSpace', (hear.getInt('interWordSpace') ?? 7).clamp(6, 105));
+      await p.setInt('mq.interCharSpace', (hear.getInt('interCharSpace') ?? TrainingProfile.defaultInterChar).clamp(3, 45));
+      await p.setInt('mq.interWordSpace', (hear.getInt('interWordSpace') ??
+              TrainingProfile.defaultInterWord(TrainingProfile.hear)).clamp(6, 105));
     }
     final s = MqSettings();
     s.lang = (p.getInt('mq.lang') ?? Strings.lang.value).clamp(0, 1);
